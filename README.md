@@ -1,6 +1,6 @@
 # Auraa Perfume Store App
 
-A simple Flutter mobile application for browsing and exploring perfumes.
+A simple Flutter mobile application for browsing, searching, and exploring perfumes.
 
 ## Features
 
@@ -8,10 +8,19 @@ A simple Flutter mobile application for browsing and exploring perfumes.
 * Search for perfumes
 * View exclusive offers
 * View best-selling products
+* View product details
+* View product images and prices
+* Select product quantity
+* Add products to basket
+* Account page
+* View personal details
+* Manage notifications
+* About Auraa
 * Login screen
 * Sign Up screen
 * Bottom navigation bar
 * Product cards with images and prices
+* Simple and clean user interface
 
 ## Screens
 
@@ -19,8 +28,7 @@ A simple Flutter mobile application for browsing and exploring perfumes.
 
 <img src="assets/home_screen.png" width="300">
 
-
-### Home Screen2
+### Home Screen 2
 
 <img src="assets/home_screen2.png" width="300">
 
@@ -32,6 +40,24 @@ A simple Flutter mobile application for browsing and exploring perfumes.
 
 <img src="assets/signup_screen.png" width="300">
 
+### Account Screen
+
+<img src="assets/Account.png" width="300">
+
+### Product Details Screen
+
+<img src="assets/details1.png" width="300">
+
+### Product Details Screen
+
+<img src="assets/details2.png" width="300">
+
+### Product Details Screen
+
+<img src="assets/details3.png" width="300">
+
+
+
 ## Project Structure
 
 ```text
@@ -42,50 +68,18 @@ lib/
 ├── signup.dart
 ├── search.dart
 ├── bottom_nav.dart
-└── product_card.dart
+├── product_card.dart
+├── product_details.dart
+└── account.dart
 
 assets/
 ├── perfume1.jpeg
 ├── perfume2.jpeg
 ├── perfume3.jpeg
 ├── perfume4.jpeg
-├── home_screen.png/home_screen2.png
+├── home_screen.png
+├── home_screen2.png
 ├── login_screen.png
-└── signup_screen.png
-
-```
-
-## How to Run the Project
-
-1. Clone or download the project.
-2. Open the project in Android Studio or VS Code.
-3. Run:
-
-```bash
-flutter pub get
-```
-
-4. Start an emulator or connect a physical device.
-5. Run:
-
-```bash
-flutter run
-```
-
-## Technologies Used
-
-* Flutter
-* Dart
-* Material Design
-
-## Navigation
-
-The application starts on the Home screen.
-
-From the Home screen, the user can press the account icon to open the Login screen.
-
-From the Login screen, the user can navigate to the Sign Up screen.
-
-## Author
-
-Flutter Task Project
+├── signup_screen.png
+├── account_screen.png
+└── product_details.png

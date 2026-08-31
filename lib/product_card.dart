@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'product_details.dart';
 
 class ProductCard extends StatelessWidget {
   final String image;
@@ -14,84 +15,130 @@ class ProductCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 160,
-      margin: const EdgeInsets.only(right: 10),
-      padding: const EdgeInsets.all(10),
+    return GestureDetector(
+      onTap: () {
 
-      decoration: BoxDecoration(
-        border: Border.all(
-          color: Colors.grey.shade300,
+        Navigator.push(
+          context,
+
+          MaterialPageRoute(
+            builder: (context) => ProductDetails(
+              image: image,
+              name: name,
+              price: price,
+            ),
+          ),
+        );
+      },
+
+      child: Container(
+        width: 145,
+        margin: const EdgeInsets.only(right: 12),
+
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: Colors.grey.shade200,
+          ),
         ),
-        borderRadius: BorderRadius.circular(15),
-      ),
 
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+
+          children: [
 
 
-          Expanded(
-            child: Image.asset(
-              image,
+            Container(
+              height: 130,
               width: double.infinity,
-              fit: BoxFit.contain,
+
+              decoration: BoxDecoration(
+                color: Colors.grey.shade100,
+                borderRadius: const BorderRadius.only(
+                  topLeft: Radius.circular(12),
+                  topRight: Radius.circular(12),
+                ),
+              ),
+
+              child: Image.asset(
+                image,
+                fit: BoxFit.contain,
+              ),
             ),
-          ),
 
-          const SizedBox(height: 5),
-
-
-          Text(
-            name,
-            style: const TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-
-          const SizedBox(height: 5),
-
-          const Text(
-            'Perfume',
-            style: TextStyle(
-              color: Colors.grey,
-            ),
-          ),
-
-          const SizedBox(height: 10),
+            const SizedBox(height: 8),
 
 
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 8,
+              ),
 
-              Text(
-                price,
+              child: Text(
+                name,
                 style: const TextStyle(
-                  fontSize: 16,
                   fontWeight: FontWeight.bold,
                 ),
               ),
+            ),
 
-              Container(
-                width: 35,
-                height: 35,
+            const SizedBox(height: 3),
 
-                decoration: BoxDecoration(
-                  color: Colors.green,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-
-                child: const Icon(
-                  Icons.add,
-                  color: Colors.white,
-                ),
+            // Category
+            const Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: 8,
               ),
 
-            ],
-          ),
-        ],
+              child: Text(
+                'Perfume',
+                style: TextStyle(
+                  color: Colors.grey,
+                  fontSize: 12,
+                ),
+              ),
+            ),
+
+            const Spacer(),
+
+
+            Padding(
+              padding: const EdgeInsets.all(8),
+
+              child: Row(
+                mainAxisAlignment:
+                MainAxisAlignment.spaceBetween,
+
+                children: [
+
+                  Text(
+                    price,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+
+                  Container(
+                    width: 30,
+                    height: 30,
+
+                    decoration: BoxDecoration(
+                      color: Colors.green,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+
+                    child: const Icon(
+                      Icons.add,
+                      color: Colors.white,
+                      size: 20,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

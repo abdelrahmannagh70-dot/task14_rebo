@@ -17,7 +17,7 @@ class Home extends StatelessWidget {
 
             const SizedBox(height: 20),
 
-            // Logo and Login Button
+            // Logo and Account Button
             Padding(
               padding: const EdgeInsets.symmetric(
                 horizontal: 20,
@@ -35,9 +35,10 @@ class Home extends StatelessWidget {
                     ),
                   ),
 
+                  // Account Button
                   IconButton(
                     onPressed: () {
-                      Navigator.pushNamed(context, '/login');
+                      Navigator.pushNamed(context, '/account');
                     },
                     icon: const Icon(
                       Icons.person_outline,
